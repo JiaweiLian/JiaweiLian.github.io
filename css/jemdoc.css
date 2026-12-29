@@ -218,28 +218,20 @@ p {
 	font-size: 0.96em;
 	line-height: 1.55;
 	color: var(--text-secondary);
-	margin-bottom: 0.85em;
+	margin-bottom: 1.05em;
 }
 
-.profile-email {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 6px;
-	font-size: 0.94em;
-	margin-bottom: 0.95em;
+.email-copy-hint {
+	font-size: 0.85em;
+	color: var(--accent);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+	white-space: nowrap;
 }
 
-.profile-email strong {
-	color: var(--text-heading);
-}
-
-.email-img {
-	height: 19px;
-	max-width: 100%;
-	width: auto;
-	display: block;
-	mix-blend-mode: multiply;
+.email-copy-hint.is-visible {
+	opacity: 1;
 }
 
 .social-links {

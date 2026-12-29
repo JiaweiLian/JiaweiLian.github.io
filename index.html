@@ -10,7 +10,7 @@
 <meta name="keywords" content="Jiawei LIAN" />
 <meta name="description" content="Jiawei's home page" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e4e79'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EJL%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="css/jemdoc.css?v=20261229-2" type="text/css" />
+<link rel="stylesheet" href="css/jemdoc.css?v=20261229-4" type="text/css" />
 </head>
 
 <body>
@@ -42,17 +42,15 @@
             Department of Data Science<br>
             City University of Hong Kong
         </p>
-        <p class="profile-email">
-            <strong>Email:</strong>
-            <img class="email-img" src="assets/imgs/emails.png" alt="Email address">
-        </p>
         <div class="social-links">
+            <a id="email-icon-link" href="#" title="Email" aria-label="Email"><img src="assets/logos/email_logo.png" alt="Email"></a>
             <a href="https://github.com/JiaweiLian" title="GitHub" target="_blank" rel="noopener noreferrer"><img src="assets/logos/github_logo.png" alt="GitHub"></a>
             <a href="https://scholar.google.com/citations?user=rAPPIPQAAAAJ&hl=en" title="Google Scholar" target="_blank" rel="noopener noreferrer"><img src="assets/logos/google_logo.png" alt="Google Scholar"></a>
             <a href="https://github.com/JiaweiLian/curriculum_vitae/blob/main/cv.pdf" title="CV" target="_blank" rel="noopener noreferrer"><img src="assets/logos/cv.jpg" alt="CV"></a>
             <a href="https://orcid.org/my-orcid?orcid=0000-0002-3899-0797" title="ORCID" target="_blank" rel="noopener noreferrer"><img src="assets/logos/orcid_logo.png" alt="ORCID"></a>
             <a href="https://www.researchgate.net/profile/Jiawei-Lian-2" title="ResearchGate" target="_blank" rel="noopener noreferrer"><img src="assets/logos/research_gate.png" alt="ResearchGate"></a>
             <a href="https://www.linkedin.com/in/jiawei-lian-01578a251/" title="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="assets/logos/linkedin.png" alt="LinkedIn"></a>
+            <span id="email-copy-hint" class="email-copy-hint" aria-live="polite"></span>
         </div>
     </div>
     <div class="profile-photo-wrap">
@@ -420,6 +418,38 @@
 <footer class="site-footer">
     &copy; Jiawei LIAN &nbsp;|&nbsp; Last updated: December 2026
 </footer>
+
+<script>
+(function () {
+    var encoded = 'amlhd2VpLmxpYW5AY29ubmVjdC5wb2x5dS5oaw==';
+    var addr = window.atob(encoded);
+    var iconLink = document.getElementById('email-icon-link');
+    var hint = document.getElementById('email-copy-hint');
+    var timer = null;
+    if (!iconLink) {
+        return;
+    }
+    iconLink.href = ['mail', 'to:'].join('') + addr;
+    iconLink.title = 'Email: ' + addr;
+    iconLink.setAttribute('aria-label', 'Email: ' + addr);
+    iconLink.addEventListener('click', function () {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            return;
+        }
+        navigator.clipboard.writeText(addr).then(function () {
+            if (!hint) {
+                return;
+            }
+            hint.textContent = 'Copied: ' + addr;
+            hint.classList.add('is-visible');
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                hint.classList.remove('is-visible');
+            }, 2600);
+        }).catch(function () {});
+    });
+})();
+</script>
 
 </body>
 </html>
