@@ -376,7 +376,7 @@ li p, dd p {
 }
 
 .news-date {
-	flex: 0 0 6.2em;
+	flex: 0 0 6.8em;
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
